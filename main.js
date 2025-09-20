@@ -35,6 +35,10 @@ function knightMoves(start, end) {
   while (queue.length > 0) {
     const current = queue.shift();
 
+    if (`${current.row},${current.column}` === endLocation) {
+      return current;
+    }
+
     for (const adj of current.adjacencyList) {
       const position = `${adj[0]},${adj[1]}`;
       if (!visited.has(position)) {
@@ -45,3 +49,6 @@ function knightMoves(start, end) {
     }
   }
 }
+
+const test = knightMoves([0, 0], [7, 7]);
+console.log(test);
