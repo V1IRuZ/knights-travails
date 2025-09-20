@@ -1,9 +1,10 @@
 class Node {
-  constructor(x, y) {
-    this.coordinates = [x, y];
-    this.row = x;
-    this.column = y;
+  constructor(row, column, parent = null) {
+    this.coordinates = [row, column];
+    this.row = row;
+    this.column = column;
     this.adjacencyList = this.getAdjacencies();
+    this.parent = parent;
   }
 
   getAdjacencies() {
@@ -23,6 +24,3 @@ class Node {
     return moves.filter(([r, c]) => r >= 0 && r < 8 && c >= 0 && c < 8);
   }
 }
-
-const knight = new Node(3, 3);
-console.log(knight);
