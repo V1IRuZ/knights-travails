@@ -7,6 +7,7 @@ class Node {
   }
 
   getAdjacencies() {
+    // All moves of the knight pawn
     const moves = [
       [this.row + 2, this.column - 1],
       [this.row + 2, this.column + 1],
@@ -18,6 +19,7 @@ class Node {
       [this.row - 2, this.column + 1],
     ];
 
+    // Return all possible moves that are on the game board
     return moves.filter(([r, c]) => r >= 0 && r < 8 && c >= 0 && c < 8);
   }
 }
