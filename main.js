@@ -24,3 +24,24 @@ class Node {
     return moves.filter(([r, c]) => r >= 0 && r < 8 && c >= 0 && c < 8);
   }
 }
+
+function knightMoves(start, end) {
+  const headNode = new Node(start[0], start[1]);
+  const endLocation = `${end[0]},${end[1]}`;
+
+  let queue = [headNode];
+  let visited = new Set();
+
+  while (queue.length > 0) {
+    const current = queue.shift();
+
+    for (const adj of current.adjacencyList) {
+      const position = `${adj[0]},${adj[1]}`;
+      if (!visited.has(position)) {
+        visited.add(position);
+        const newNode = new Node(adj[0], adj[1], current);
+        queue.push(newNode);
+      }
+    }
+  }
+}
