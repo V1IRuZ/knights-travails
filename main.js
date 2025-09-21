@@ -8,7 +8,7 @@ class Node {
   }
 
   getAdjacencies() {
-    // All moves of the knight pawn
+    // All possible moves of the knight pawn.
     const moves = [
       [this.row + 2, this.column - 1],
       [this.row + 2, this.column + 1],
@@ -49,7 +49,7 @@ const showPath = (node) => {
   };
 };
 
-function knightMoves(start, end) {
+const knightMoves = (start, end) => {
   const startNode = new Node(start[0], start[1]);
   const endLocation = `[${end[0]}, ${end[1]}]`;
 
@@ -64,6 +64,7 @@ function knightMoves(start, end) {
     }
 
     for (const adj of current.adjacencyList) {
+
       const position = `[${adj[0]}, ${adj[1]}]`;
       if (!visited.has(position)) {
         visited.add(position);
