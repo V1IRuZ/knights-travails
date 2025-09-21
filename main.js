@@ -25,6 +25,25 @@ class Node {
   }
 }
 
+const showPath = (node) => {
+  let currentNode = node;
+  let pathMoves = -1;
+  let path = [];
+
+  while (currentNode) {
+    pathMoves++;
+    path.push(`[${currentNode.row}, ${currentNode.column}]`);
+    currentNode = currentNode.parent;
+  }
+
+  const pathStartToFinish = path.reverse().join(" --> ");
+
+  return {
+    pathMoves,
+    pathStartToFinish,
+  };
+};
+
 function knightMoves(start, end) {
   const headNode = new Node(start[0], start[1]);
   const endLocation = `${end[0]},${end[1]}`;
@@ -36,7 +55,7 @@ function knightMoves(start, end) {
     const current = queue.shift();
 
     if (`${current.row},${current.column}` === endLocation) {
-      return current;
+      return showPath(current);
     }
 
     for (const adj of current.adjacencyList) {
@@ -50,5 +69,6 @@ function knightMoves(start, end) {
   }
 }
 
-const test = knightMoves([0, 0], [7, 7]);
-console.log(test);
+const test = knightMoves([3, 3], [4, 3]);
+console.log(`You made it in ${test.pathMoves} moves! Here's your path:`);
+console.log(test.pathStartToFinish);
