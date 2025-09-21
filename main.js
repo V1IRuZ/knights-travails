@@ -1,8 +1,8 @@
 class Node {
   constructor(row, column, parent = null) {
-    this.coordinates = [row, column];
     this.row = row;
     this.column = column;
+    this.coordinates = `[${this.row}, ${this.column}]`;
     this.adjacencyList = this.getAdjacencies();
     this.parent = parent;
   }
@@ -32,7 +32,7 @@ const showPath = (node) => {
 
   while (currentNode) {
     pathMoves++;
-    path.push(`[${currentNode.row}, ${currentNode.column}]`);
+    path.push(currentNode.coordinates);
     currentNode = currentNode.parent;
   }
 
@@ -46,7 +46,7 @@ const showPath = (node) => {
 
 function knightMoves(start, end) {
   const headNode = new Node(start[0], start[1]);
-  const endLocation = `${end[0]},${end[1]}`;
+  const endLocation = `[${end[0]}, ${end[1]}]`;
 
   let queue = [headNode];
   let visited = new Set();
@@ -54,12 +54,12 @@ function knightMoves(start, end) {
   while (queue.length > 0) {
     const current = queue.shift();
 
-    if (`${current.row},${current.column}` === endLocation) {
+    if (current.coordinates === endLocation) {
       return showPath(current);
     }
 
     for (const adj of current.adjacencyList) {
-      const position = `${adj[0]},${adj[1]}`;
+      const position = `[${adj[0]}, ${adj[1]}]`;
       if (!visited.has(position)) {
         visited.add(position);
         const newNode = new Node(adj[0], adj[1], current);
@@ -69,6 +69,6 @@ function knightMoves(start, end) {
   }
 }
 
-const test = knightMoves([3, 3], [4, 3]);
+const test = knightMoves([0, 0], [6, 6]);
 console.log(`You made it in ${test.pathMoves} moves! Here's your path:`);
 console.log(test.pathStartToFinish);
