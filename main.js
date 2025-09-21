@@ -20,8 +20,13 @@ class Node {
       [this.row - 2, this.column + 1],
     ];
 
-    // Return all possible moves that are on the game board
-    return moves.filter(([r, c]) => r >= 0 && r < 8 && c >= 0 && c < 8);
+    const minPos = 0;
+    const maxPos = 8;
+
+    // Return all possible moves that are on the game board (Range 0 - 8).
+    return moves.filter(
+      ([r, c]) => r >= minPos && r < maxPos && c >= minPos && c < maxPos
+    );
   }
 }
 
@@ -45,10 +50,10 @@ const showPath = (node) => {
 };
 
 function knightMoves(start, end) {
-  const headNode = new Node(start[0], start[1]);
+  const startNode = new Node(start[0], start[1]);
   const endLocation = `[${end[0]}, ${end[1]}]`;
 
-  let queue = [headNode];
+  let queue = [startNode];
   let visited = new Set();
 
   while (queue.length > 0) {
